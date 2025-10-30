@@ -1,0 +1,390 @@
+body{
+	margin: auto;
+}
+.nav-wrapper{
+	background-color: #00B300;
+	padding: 5px;
+	width: 100%;
+	position: sticky;
+	top: 0;
+	z-index: 1;
+}
+.nav-list{
+	list-style: none;
+	padding: 0;
+	display: flex;
+	align-items: stretch;
+	justify-content: space-around;
+	width: 100%;
+}
+.nav-list li a{
+	text-decoration: none;
+	color: #F0F8FF; /* added visible color */
+}
+.nav-list li{
+	display: inline;
+	margin: 0px;
+	border: hidden;
+	border-radius: 4px;
+}
+.nav-list li a:hover{
+	background-color: #FF8C00;/*dark orange*/
+	border-radius: 4px;
+	color: #FFFFFF;/*White*/
+}
+.nav-list li a:visited{
+	background-color: #9400D3;/*darkviolet*/
+}
+.nav-list li a:active{
+	background-color: #DFFF00;/*chartreuse*/
+}
+.form-container{
+	background-color: #323232;/*dark grey*/
+	width: 330px;
+	border-top-left-radius: 10px;
+	border-top-right-radius: 10px;
+	position: fixed;
+	bottom: -280px;
+	right: 0;
+	transition: 0.5s;
+}
+.form-container:hover{
+	bottom: 0;
+}
+#email-icon{
+	width: 50px;
+	float: left;
+}
+.form-head-container{
+	background-color: #000000;
+	padding: 5px;
+	border-top-left-radius: 10px;
+	border-top-right-radius: 10px;
+	margin-bottom: 10px;
+}
+.form-item{
+	margin-left: 16px;
+	color: #FFFFFF;/*White*/
+	padding-left: 8px;
+}
+#subject{
+	height: 100px;
+	width: 200px;
+}
+#contact-us-label{
+	color: #FFFFFF;/*White*/
+}
+#submit-btn{
+	background-color: #4CAF50;/*Light Green*/
+	border: none;
+	color: #FFFFFF;
+	padding: 7px 12px;
+	margin: 9px 18px;
+	text-align: center;
+	display: inline-block;
+	cursor: pointer;
+	border-radius: 5px;
+}
+#submit-btn:hover{
+	background-color: #FF8C00;/*dark orange*/
+}
+#caption1{
+	position: absolute;
+	top: 40%;
+	left: 25%;
+	color: #FFFFFF;
+	font-size: 65px; 
+	animation-name: caption-fade;
+	animation-duration: 2s;
+}
+@keyframes caption-fade{
+	0%{ opacity: 0; top: 0; }
+	100%{ opacity: 1; top: 40%; }
+}
+.featured-wrapper{
+	position: relative;
+	display: flex;
+	overflow: auto;
+	justify-content: space-around;
+	flex-wrap: wrap;
+}
+#pop-cad{
+	text-align: center;
+}
+.product-container{
+	background-color: #4CAF50;
+	text-align: center;
+	max-width: 32%;
+	position: relative;
+	border-radius: 20px;
+	border-style: solid;
+	border-width: 2px;
+	margin-top: 8px;
+	animation-name: product-container-anim;
+	animation-duration: 2s;
+	border-color: #4CAF50;
+}
+@keyframes product-container-anim{
+	0%{ opacity: 0; margin-top: 500px; }
+	100%{ opacity: 1; margin-top: 8px; }
+}
+.product-container img{
+	max-width: 100%;
+	position: relative;
+	top: 36px;
+}
+.product-container:hover{
+	background-color: #483C32;
+}
+.od-text{
+	font-size: 25px;
+	font-weight: bold;
+	color: #FFFFFF;
+	margin-top: 10%;
+	margin-bottom: 2%;
+}
+.od-text:hover{
+	background-color: #E30B5C;
+	transition: transform .2s;
+	transform: scale(1.5);
+}
+.btn-container{
+	background-color: #FFFFFF;
+	padding: 7%;
+	border-bottom-left-radius: 20px;
+	border-bottom-right-radius: 20px;
+}
+.view-more-btn{
+	background-color: #4CAF50;
+	border: none;
+	color: #FFFFFF;
+	padding: 7px 12px;
+	margin: 9px 18px;
+	cursor:pointer;
+	border-radius: 5px;
+}
+.view-more-btn:hover{
+	background-color: #FF8C00;
+	transition: transform .2s;
+	transform: scale(1.5);
+}
+#Social-media-container{
+	background-color: #000000;
+	display: inline-block;
+	position: fixed;
+	right: 0;
+	bottom: 50%;
+}
+
+/* Responsive styling */
+.hamburger {
+	display: none;
+	font-size: 30px;
+	color: white;
+	cursor: pointer;
+	margin-left: 15px;
+}
+
+.mobile-contact-form {
+	display: none;
+	background-color: #323232;
+	padding: 15px;
+	border-radius: 10px;
+	margin: 10px;
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+	.nav-list {
+		display: none;
+		flex-direction: column;
+		background-color: #00B300;
+		position: absolute;
+		top: 55px;
+		left: 0;
+		width: 100%;
+		text-align: center;
+		padding: 20px 0;
+	}
+
+	.nav-list.show {
+		display: flex;
+	}
+
+	.hamburger {
+		display: block;
+	}
+
+	/* Hide desktop contact form on mobile */
+	#desktop-form {
+		display: none;
+	}
+
+	/* Show contact form inside menu when toggled */
+	.mobile-contact-form.show {
+		display: block;
+	}
+	.featured-wrapper {
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		overflow: visible;
+	}
+
+	.product-container {
+		max-width: 85%;
+		margin-top: 15px;
+	}
+
+	.product-container img {
+		max-width: 100%;
+		height: auto;
+		top: 0;
+	}
+
+	.od-text {
+		font-size: 22px;
+		margin-top: 20px;
+	}
+
+	.btn-container {
+		padding: 10px;
+	}
+
+	.view-more-btn {
+		font-size: 14px;
+		padding: 8px 16px;
+	}
+
+	/* Optional – Adjust caption text size for smaller screens */
+	#caption1 {
+		font-size: 35px;
+		left: 10%;
+		top: 35%;
+		text-align: center;
+	}
+/* Responsive behavior */
+@media (max-width: 768px) {
+	/* Navigation adjustments */
+	.nav-list {
+		display: none;
+		flex-direction: column;
+		background-color: #00B300;
+		position: absolute;
+		top: 55px;
+		left: 0;
+		width: 100%;
+		text-align: center;
+		padding: 20px 0;
+		z-index: 999; /* Ensures menu appears above other elements */
+	}
+
+	.nav-list.show {
+		display: flex;
+	}
+
+	.hamburger {
+		display: block;
+		z-index: 1000;
+		position: relative;
+	}
+
+	/* Hide desktop contact form on mobile */
+	#desktop-form {
+		display: none;
+	}
+
+	/* Mobile contact form */
+	.mobile-contact-form {
+		display: none;
+		background-color: #323232;
+		padding: 15px;
+		border-radius: 10px;
+		margin: 0 auto;
+		width: 90%;
+		position: relative;
+		z-index: 998; /* Below menu but visible when toggled */
+	}
+
+	.mobile-contact-form.show {
+		display: block;
+		margin-top: 10px;
+	}
+
+	/* Prevent unwanted scrolling */
+	html, body {
+		overflow-x: hidden;
+		margin: 0;
+		padding: 0;
+	}
+
+	/* Fix featured products layout */
+	.featured-wrapper {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		overflow-x: hidden;
+		padding: 10px 0;
+	}
+
+	.product-container {
+		max-width: 90%;
+		width: 90%;
+		margin: 15px 0;
+		box-sizing: border-box;
+	}
+
+	.product-container img {
+		width: 100%;
+		height: auto;
+		position: relative;
+		top: 0;
+		border-radius: 15px 15px 0 0;
+	}
+
+	.od-text {
+		font-size: 20px;
+		margin-top: 10px;
+	}
+
+	.btn-container {
+		padding: 10px;
+	}
+
+	.view-more-btn {
+		font-size: 14px;
+		padding: 8px 16px;
+	}
+
+	/* Adjust caption text */
+	#caption1 {
+		font-size: 32px;
+		left: 5%;
+		top: 30%;
+		text-align: center;
+	}
+
+	/* Social media container fix */
+	#Social-media-container {
+		position: fixed;
+		bottom: 10px;
+		right: 10px;
+		display: flex;
+		flex-direction: row;
+		gap: 10px;
+		background-color: transparent;
+	}
+}
+@media (max-width: 768px) {
+  /* Center the submit button inside the mobile contact form only */
+  #submit-btn {
+    display: block;
+    width: auto;
+    margin: 15px auto;
+    padding: 10px 30px;
+  }
+
+}
+}
